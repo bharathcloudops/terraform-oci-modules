@@ -55,7 +55,7 @@ resource "cloudflare_zero_trust_organization" "this" {
 resource "cloudflare_dns_record" "this" {
   for_each = var.routes
 
-  zone_id = var.zone_id
+  zone_id = coalesce(each.value.zone_id, var.zone_id)
   name    = each.value.hostname
   type    = "CNAME"
   content = "${cloudflare_zero_trust_tunnel_cloudflared.this.id}.cfargotunnel.com"

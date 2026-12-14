@@ -38,7 +38,7 @@ module "cloudflare_access_tunnel" {
 | `routes` | `map(object)` | Yes | None | Route names mapped to a hostname and an `http://`, `https://`, or `http_status:` service |
 | `access_session_duration` | `string` | No | `12h` | Access organisation, application, and policy session duration |
 
-Every route hostname must be a subdomain of `zone_name`. The module adds a final `http_status:404` catch-all rule after the configured routes.
+Every route hostname must be a subdomain of `zone_name`, unless the route sets its own `zone_id` for a hostname in another Cloudflare zone. The module adds a final `http_status:404` catch-all rule after the configured routes.
 
 ## Managed Resources
 

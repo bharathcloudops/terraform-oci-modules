@@ -75,6 +75,7 @@ variable "routes" {
     hostname  = string
     service   = string
     protected = optional(bool, true)
+    zone_id   = optional(string)
   }))
 
   validation {
@@ -85,10 +86,10 @@ variable "routes" {
   validation {
     condition = alltrue([
       for route in values(var.routes) :
-      endswith(route.hostname, ".${var.zone_name}") &&
+      (route.zone_id != null || endswith(route.hostname, ".${var.zone_name}")) &&
       can(regex("^(https?://|http_status:)", route.service))
     ])
-    error_message = "Each hostname must belong to zone_name and each service must use http://, https://, or http_status:."
+    error_message = "Each hostname without a zone_id must belong to zone_name and each service must use http://, https://, or http_status:."
   }
 }
 
